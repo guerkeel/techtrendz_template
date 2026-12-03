@@ -14,13 +14,42 @@ if (isset($_POST['addUser'])) {
         si true a été retourné, on affiche un message "Merci pour votre inscription"
         sinon on affiche une erreur "Une erreur s'est produite lors de votre inscription"
     */
+    $first_name = trim($_POST['first_name']);
+    $last_name  = trim($_POST['last_name']);
+    $email      = trim($_POST['email']);
+    $password   = $_POST['password'];
+
+    try {
+        $res = addUser($pdo, $first_name, $last_name, $email, $password);
+        if ($res) {
+            $messages[] = "Merci pour votre inscription";
+        } else {
+            $errors[] = "Une erreur s'est produite lors de votre inscription";
+        }
+    } catch (Execption $e) {
+        $errors[] = "Une erreur s'est produite lors de votre inscription";
+    }
+    
 }
 
 ?>
     <h1>Inscription</h1>
+    
+        <?php // @todo afficher les erreurs ?>
+    
+    <?php foreach ($messages as $message) { ?>
+        <div class="alert alert-success" role="alert">
+            <?= htmlspecialchars($message) ?>
+        </div>
+    <?php } ?>
 
+    <?php foreach ($errors as $error) { ?>
+        <div class="alert alert-danger" role="alert">
+            <?= htmlspecialchars($error) ?>
+        </div>
+    <?php } ?>
 
-    <?php // @todo afficher les erreurs ?>
+            
 
     <form method="POST">
         <div class="mb-3">

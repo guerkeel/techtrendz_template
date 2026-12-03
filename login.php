@@ -4,13 +4,12 @@ require_once 'lib/session.php';
 require_once 'lib/pdo.php';
 require_once 'lib/user.php';
 
-require_once 'templates/header.php';
 
 
 $errors = [];
 $messages = [];
 
-// Si le formulaire a été souis
+// Si le formulaire a été soumis
 if (isset($_POST['loginUser'])) {
     //@todo appeler une méthode verifyUserLoginPassword qui retourne false ou retourne un tableau avec l'utisateur
     $user = verifyUserLoginPassword($pdo, $_POST['email'], $_POST['password']);
@@ -19,8 +18,22 @@ if (isset($_POST['loginUser'])) {
         et on redirige l'utilisateur soit vers l'admin (si role admin) soit vers l'accueil
         sinon on affiche une erreur "Email ou mot de passe incorrect"
     */
+    if ($user) {
+        session_regenerate_id(true);
+        $_SESSION["user"]=$user;
+
+        if($user["role"] == "admin") {
+            header("location: admin/index.php");
+        } else {
+            header("location: index.php");
+        }
+    } else {
+        $errors[] = "Email ou mot de passe incorrect";
+    }
 
   }
+
+require_once 'templates/header.php';
 
 ?>
     <h1>Login</h1>
@@ -31,7 +44,11 @@ if (isset($_POST['loginUser'])) {
             Utilisatuer ou mot de passe incorrect
         </div>
         */
-    ?>
+        foreach ($errors as $error) { ?>
+            <div class="alert alert-danger" role="alert">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php } ?>
 
     <form method="POST">
         <div class="mb-3">
@@ -40,7 +57,7 @@ if (isset($_POST['loginUser'])) {
             <input type="email" class="form-control" id="email" name="email">
         </div>
         <div class="mb-3">
-            <label for="password" class="form-label">Mot de psse</label>
+            <label for="password" class="form-label">Mot de passe</label>
             <input type="password" class="form-control" id="password" name="password">
         </div>
 

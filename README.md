@@ -18,8 +18,8 @@ https://vimeo.com/872461151/7d28ea41e9?share=copy
 La navigation permet de voir les pages existantes. Pour la plupart des pages, le code HTML a déjà été ajouté en mode static. Le précédent développeur à commencer à structurer certaines fonctions et ajouté de nombeaux @todo dans le code qu'il faudra terminer.
 
 ## Les tâches restantes
-* Front : Terminer la connexion (login.php + lib/user.php)
-* Front : Terminer la création d'un compte utilisateur (inscription.php + lib/user.php).
+* Front : Terminer la connexion (login.php + lib/user.php) ok
+* Front : Terminer la création d'un compte utilisateur (inscription.php + lib/user.php). ok
 * Front : Terminer l'affichage d'un article front (actualite.php + lib/article.php).
 * Front : Terminer l'affichage de la liste des articles (actualites.php + lib/article.php).
 * Front : Terminer l'affichage des trois derniers articles sur la page d'accueil (index.php + lib/article.php).
