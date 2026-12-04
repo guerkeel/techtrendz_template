@@ -40,7 +40,7 @@ $adminMenu = [
             <hr>
             <div class="dropdown">
                 <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                    <strong><?= $_SESSION["user"]["first_name"]; ?></strong>
+                    <strong><?= htmlspecialchars($_SESSION["user"]["first_name"]); ?></strong>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
                     <li><a class="dropdown-item" href="/logout.php">Déconnexion</a></li>

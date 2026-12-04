@@ -11,11 +11,15 @@ require_once __DIR__ . "/templates/header.php";
 $article = false;
 $errors = [];
 $messages = [];
-if (isset($_GET["id"])) {
-    $article =  getArticleById($pdo, $_GET["id"]);
+
+// On valide l'id (getArticleById attend un int, "abc" provoquerait une TypeError)
+$id = filter_var($_GET["id"] ?? null, FILTER_VALIDATE_INT);
+if ($id !== false && $id > 0) {
+    $article = getArticleById($pdo, $id);
 }
 if ($article) {
-    if (deleteArticle($pdo, $_GET["id"])) {
+    if (deleteArticle($pdo, $id)) {
+        deleteImageFile($article['image']);   // on supprime aussi l'image du disque
         $messages[] = "L'article a bien été supprimé";
     } else {
         $errors[] = "Une erreur s'est produite lors de la suppression";
@@ -25,18 +29,18 @@ if ($article) {
 }
 ?>
 <div class="row text-center my-5">
-    <h1>Supression article</h1>
+    <h1>Suppression article</h1>
     <?php foreach ($messages as $message) { ?>
         <div class="alert alert-success" role="alert">
-            <?= $message; ?>
+            <?= htmlspecialchars($message); ?>
         </div>
     <?php } ?>
     <?php foreach ($errors as $error) { ?>
         <div class="alert alert-danger" role="alert">
-            <?= $error; ?>
+            <?= htmlspecialchars($error); ?>
         </div>
     <?php } ?>
+    <p><a href="articles.php" class="btn btn-primary">Retour à la liste</a></p>
 </div>
 
-<?php
-require_once('templates/footer.php');
+<?php require_once __DIR__ . "/templates/footer.php"; ?>

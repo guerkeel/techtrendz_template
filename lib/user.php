@@ -43,3 +43,12 @@ function verifyUserLoginPassword(PDO $pdo, string $email, string $password)
     }
     return false;
 }
+
+function emailExists(PDO $pdo, string $email): bool
+{
+    $query = $pdo->prepare("SELECT COUNT(*) FROM users WHERE email = :email");
+    $query->bindValue(':email', $email);
+    $query->execute();
+
+    return (int) $query->fetchColumn() > 0;
+}

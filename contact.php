@@ -1,5 +1,6 @@
 <?php 
 require_once __DIR__."/lib/config.php";
+require_once __DIR__."/lib/session.php";
 require_once __DIR__."/templates/header.php"; 
 ?>
 
@@ -43,13 +44,13 @@ require_once __DIR__."/templates/header.php";
 
 <?php foreach($messages as $message) { ?>
     <div class="alert alert-success">
-        <?=$message; ?>
+        <?= htmlspecialchars($message); ?>
     </div>
 <?php } ?>
 
 <?php foreach($errors as $error) { ?>
-    <div class="alert alert-success">
-        <?=$error; ?>
+    <div class="alert alert-danger">
+        <?= htmlspecialchars($error); ?>
     </div>
 <?php } ?>
 <form method="POST" enctype="multipart/form-data">

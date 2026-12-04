@@ -12,7 +12,7 @@ $messages = [];
 // Si le formulaire a été soumis
 if (isset($_POST['loginUser'])) {
     //@todo appeler une méthode verifyUserLoginPassword qui retourne false ou retourne un tableau avec l'utisateur
-    $user = verifyUserLoginPassword($pdo, $_POST['email'], $_POST['password']);
+    $user = verifyUserLoginPassword($pdo, $_POST['email'] ?? '', $_POST['password'] ?? '');
 
     /* @todo si on récupère un utilisateur, alors on stocke l'utilisateur dans la session
         et on redirige l'utilisateur soit vers l'admin (si role admin) soit vers l'accueil
@@ -20,13 +20,15 @@ if (isset($_POST['loginUser'])) {
     */
     if ($user) {
         session_regenerate_id(true);
-        $_SESSION["user"]=$user;
+        unset($user["password"]); // on ne garde pas le hash en session
+        $_SESSION["user"] = $user;
 
         if($user["role"] == "admin") {
             header("location: admin/index.php");
         } else {
             header("location: index.php");
         }
+        exit;
     } else {
         $errors[] = "Email ou mot de passe incorrect";
     }
@@ -52,7 +54,6 @@ require_once 'templates/header.php';
 
     <form method="POST">
         <div class="mb-3">
-        <div class="mb-3">
             <label for="email" class="form-label">Email</label>
             <input type="email" class="form-control" id="email" name="email">
         </div>
@@ -61,7 +62,7 @@ require_once 'templates/header.php';
             <input type="password" class="form-control" id="password" name="password">
         </div>
 
-        <input type="submit" name="loginUser" class="btn btn-primary" value="Enregistrer">
+        <input type="submit" name="loginUser" class="btn btn-primary" value="Connexion">
 
     </form>
 

@@ -31,3 +31,14 @@ function slugify($text, string $divider = '-')
 
   return $text;
 }
+
+function deleteImageFile(?string $image): void
+{
+    if (!empty($image)) {
+        // basename() empêche toute remontée de dossier
+        $path = dirname(__DIR__) . _ARTICLES_IMAGES_FOLDER_ . basename($image);
+        if (is_file($path)) {
+            unlink($path);
+        }
+    }
+}
